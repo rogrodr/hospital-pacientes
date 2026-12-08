@@ -49,8 +49,8 @@ async function requisitar<T>(caminho: string, opcoes?: RequestInit): Promise<T> 
   return (await resposta.json()) as T
 }
 
-export function listarInternados(): Promise<Paciente[]> {
-  return requisitar<Paciente[]>('/api/pacientes?internados=true')
+export function listarTodos(): Promise<Paciente[]> {
+  return requisitar<Paciente[]>('/api/pacientes?internados=false')
 }
 
 export function buscarPaciente(id: number): Promise<Paciente> {
